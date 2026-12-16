@@ -1,0 +1,34 @@
+name: Refresh source index
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.c'
+      - 'scripts/update-progress.py'
+      - '.github/workflows/progress.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dsa-source-index
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Regenerate repository statistics
+        run: python3 scripts/update-progress.py
+      - name: Commit only generated changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- assets/progress.svg docs/INDEX.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh DSA inventory"
+          git pull --rebase origin main
+          git push origin HEAD:main

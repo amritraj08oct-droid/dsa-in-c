@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Compile each standalone C example, then smoke-test selected programs."""
+from pathlib import Path
+import os
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+CASES = [
+    ("Arrays/05_reverse.c", "", "Reversed array: 50 40 30 20 10"),
+    ("Searching/01_binary_search.c", "", "Index = 3"),
+    ("Recursion/01_factorial.c", "", "5! = 120"),
+    ("Sorting/01_bubble_sort.c", "6\n3 -1 3 0 2 -5\n", "Sorted array: -5 -1 0 2 3 3"),
+    ("Sorting/02_selection_sort.c", "5\n5 4 3 2 1\n", "Sorted array: 1 2 3 4 5"),
+    ("Sorting/03_insertion_sort.c", "5\n1 2 3 4 5\n", "Sorted array: 1 2 3 4 5"),
+    ("Sorting/04_merge_sort.c", "5\n5 -2 8 -2 0\n", "Sorted array: -2 -2 0 5 8"),
+    ("Sorting/05_quick_sort.c", "5\n5 5 2 1 0\n", "Sorted array: 0 1 2 5 5"),
+    ("Stack/08_balanced_parentheses.c", "{[()]}\n", "Parentheses are balanced."),
+    ("Stack/08_balanced_parentheses.c", "([)]\n", "Parentheses are not balanced."),
+    ("Stack/12_next_greater_element.c", "4\n4 5 2 25\n", "Next greater elements: 5 25 25 -1"),
+    ("Stack/13_stock_span.c", "7\n100 80 60 70 60 75 85\n", "Stock spans: 1 1 1 2 1 4 6"),
+    ("Stack/24_sliding_window_average.c", "5\n1 2 3 4 5\n3\n", "Average of each window: 2.00 3.00 4.00"),
+    ("Trees/01_binary_tree_traversal.c", "", "2 1 3"),
+]
+
+
+def normalized(s):
+    return " ".join(s.split())
+
+
+def main():
+    sources = sorted(p for p in ROOT.glob("*/*.c") if p.is_file() and not p.parent.name.startswith("."))
+    if not sources:
+        raise SystemExit("No C source files found.")
+    failures = []
+    compiled = {}
+    with tempfile.TemporaryDirectory() as temp:
+        for i, path in enumerate(sources):
+            rel = path.relative_to(ROOT).as_posix()
+            out = Path(temp) / f"example-{i}"
+            result = subprocess.run([os.environ.get("CC", "gcc"), "-std=c11", "-Wall", "-Wextra",
+                                     "-pedantic", str(path), "-lm", "-o", str(out)],
+                                    capture_output=True, text=True, timeout=30)
+            if result.stderr:
+                print(f"{rel}:\n{result.stderr}")
+            if result.returncode:
+                failures.append(f"Compilation failed: {rel}")
+            else:
+                compiled[rel] = out
+        print(f"Compiled {len(compiled)}/{len(sources)} examples.")
+        passed = 0
+        for path, stdin, expected in CASES:
+            if path not in compiled:
+                failures.append(f"Cannot test {path}: not compiled")
+                continue
+            try:
+                result = subprocess.run([str(compiled[path])], input=stdin, capture_output=True,
+                                        text=True, timeout=3)
+            except subprocess.TimeoutExpired:
+                failures.append(f"Timed out: {path}")
+                continue
+            if result.returncode != 0 or normalized(expected) not in normalized(result.stdout):
+                failures.append(f"Unexpected result for {path}: {result.stdout!r}, exit={result.returncode}")
+            else:
+                passed += 1
+        print(f"Passed {passed}/{len(CASES)} smoke tests.")
+    if failures:
+        print("\n".join(failures))
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="222" viewBox="0 0 920 222" role="img" aria-labelledby="title">
+  <title id="title">DSA in C, Amrit Raj's algorithm learning repository</title>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101426"/><stop offset="1" stop-color="#34205b"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#c6a4ff" stroke-opacity=".09" fill="none"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="918" height="220" rx="19" fill="url(#bg)" stroke="#655184" stroke-width="2"/>
+  <rect x="2" y="2" width="916" height="218" rx="18" fill="url(#grid)"/>
+  <g font-family="Segoe UI, DejaVu Sans, sans-serif"><text x="32" y="46" fill="#c6a4ff" font-size="15" font-weight="700">AMRIT RAJ / LEARNING LAB</text><text x="29" y="113" fill="#efe6ff" font-weight="800" font-size="58">DSA in C</text><text x="32" y="151" fill="#d2c4eb" font-size="21">Data Structures &amp; Algorithms</text><text x="32" y="183" fill="#a6e3cf" font-family="monospace" font-size="16">Learn → Implement → Test</text></g>
+  <rect x="612" y="31" width="276" height="160" rx="12" fill="#0e1222" stroke="#7353aa"/>
+  <circle cx="630" cy="47" r="4" fill="#f1a4bb"/><circle cx="645" cy="47" r="4" fill="#ecd28e"/><circle cx="660" cy="47" r="4" fill="#a6e3cf"/>
+  <g font-family="monospace" font-size="13"><text x="630" y="79" fill="#c6a4ff">$ gcc example.c</text><text x="630" y="104" fill="#dfd9f2">$ ./a.out</text><text x="630" y="133" fill="#a6e3cf">[10, 20, 30, 40]</text><text x="630" y="164" fill="#c6a4ff">[practice &amp; improve]</text></g>
+</svg>

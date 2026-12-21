@@ -15,12 +15,15 @@ CASES = [
     ("Sorting/03_insertion_sort.c", "5\n1 2 3 4 5\n", "Sorted array: 1 2 3 4 5"),
     ("Sorting/04_merge_sort.c", "5\n5 -2 8 -2 0\n", "Sorted array: -2 -2 0 5 8"),
     ("Sorting/05_quick_sort.c", "5\n5 5 2 1 0\n", "Sorted array: 0 1 2 5 5"),
+    ("Sorting/06_counting_sort.c", "6\n3 -2 0 -2 3 1\n", "Sorted array: -2 -2 0 1 3 3"),
+    ("Sorting/06_counting_sort.c", "4\n7 7 7 7\n", "Sorted array: 7 7 7 7"),
     ("Stack/08_balanced_parentheses.c", "{[()]}\n", "Parentheses are balanced."),
     ("Stack/08_balanced_parentheses.c", "([)]\n", "Parentheses are not balanced."),
     ("Stack/12_next_greater_element.c", "4\n4 5 2 25\n", "Next greater elements: 5 25 25 -1"),
     ("Stack/13_stock_span.c", "7\n100 80 60 70 60 75 85\n", "Stock spans: 1 1 1 2 1 4 6"),
     ("Stack/24_sliding_window_average.c", "5\n1 2 3 4 5\n3\n", "Average of each window: 2.00 3.00 4.00"),
     ("Trees/01_binary_tree_traversal.c", "", "2 1 3"),
+    ("Graphs/01_adjacency_matrix.c", "", "0 1 1 0\n1 0 1 1\n1 1 0 1\n0 1 1 0"),
 ]
 
 

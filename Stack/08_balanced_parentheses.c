@@ -26,7 +26,20 @@ int main(void) {
     int i, balanced = 1;
 
     printf("Enter an expression: ");
-    fgets(expression, MAX, stdin);
+    if (fgets(expression, MAX, stdin) == NULL) {
+        printf("No expression provided.\n");
+        return 0;
+    }
+
+    /* Reject a truncated line instead of checking only its prefix.
+       An expression of exactly MAX - 1 characters is allowed. */
+    if (strchr(expression, '\n') == NULL) {
+        int next = getchar();
+        if (next != '\n' && next != EOF) {
+            printf("Expression is too long (maximum %d characters).\n", MAX - 1);
+            return 0;
+        }
+    }
 
     for (i = 0; expression[i] != '\0' && expression[i] != '\n'; i++) {
         if (expression[i] == '(' || expression[i] == '[' || expression[i] == '{') {

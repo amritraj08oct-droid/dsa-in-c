@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="350" viewBox="0 0 920 350" role="img">
-<title>59 C source files across 9 topic folders</title>
+<title>60 C source files across 9 topic folders</title>
 <rect x="1" y="1" width="918" height="348" rx="18" fill="#101426" stroke="#493769"/>
 <text x="30" y="35" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#bfa2ff" text-anchor="start">DSA LAB / SOURCE INVENTORY</text>
-<text x="30" y="76" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="30" font-weight="700" fill="#eee7ff" text-anchor="start">59 C files</text>
+<text x="30" y="76" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="30" font-weight="700" fill="#eee7ff" text-anchor="start">60 C files</text>
 <text x="890" y="75" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#a7e3cc" text-anchor="end">9 topic folders</text>
 <text x="30" y="105" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#c5b9d9" text-anchor="start">File counts by topic; bar length relative to largest folder.</text>
 <text x="30" y="147" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#ece6ff" text-anchor="start">Stack</text>
@@ -29,14 +29,14 @@
 <rect x="615" y="135" width="237" height="12" rx="6" fill="#302840"/>
 <rect x="615" y="135" width="28.4" height="12" rx="6" fill="#b69aff"/>
 <text x="888" y="147" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#f4efff" text-anchor="end">3</text>
-<text x="480" y="185" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#ece6ff" text-anchor="start">Recursion</text>
+<text x="480" y="185" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#ece6ff" text-anchor="start">Graphs</text>
 <rect x="615" y="173" width="237" height="12" rx="6" fill="#302840"/>
 <rect x="615" y="173" width="19.0" height="12" rx="6" fill="#b69aff"/>
 <text x="888" y="185" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#f4efff" text-anchor="end">2</text>
-<text x="480" y="223" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#ece6ff" text-anchor="start">Graphs</text>
+<text x="480" y="223" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#ece6ff" text-anchor="start">Recursion</text>
 <rect x="615" y="211" width="237" height="12" rx="6" fill="#302840"/>
-<rect x="615" y="211" width="9.5" height="12" rx="6" fill="#b69aff"/>
-<text x="888" y="223" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#f4efff" text-anchor="end">1</text>
+<rect x="615" y="211" width="19.0" height="12" rx="6" fill="#b69aff"/>
+<text x="888" y="223" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#f4efff" text-anchor="end">2</text>
 <text x="480" y="261" font-family="Segoe UI, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#ece6ff" text-anchor="start">Trees</text>
 <rect x="615" y="249" width="237" height="12" rx="6" fill="#302840"/>
 <rect x="615" y="249" width="9.5" height="12" rx="6" fill="#b69aff"/>

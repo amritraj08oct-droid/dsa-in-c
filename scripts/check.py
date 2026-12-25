@@ -28,6 +28,11 @@ CASES = [
     ("Stack/24_sliding_window_average.c", "5\n1 2 3 4 5\n3\n", "Average of each window: 2.00 3.00 4.00"),
     ("Trees/01_binary_tree_traversal.c", "", "2 1 3"),
     ("Graphs/01_adjacency_matrix.c", "", "0 1 1 0\n1 0 1 1\n1 1 0 1\n0 1 1 0"),
+    ("Graphs/02_breadth_first_search.c", "0\n", "BFS traversal: 0 1 2 3 4"),
+    ("Graphs/02_breadth_first_search.c", "3\n", "BFS traversal: 3 1 4 0 2"),
+    ("Graphs/02_breadth_first_search.c", "5\n", "BFS traversal: 5"),
+    ("Graphs/02_breadth_first_search.c", "6\n", "Invalid starting vertex."),
+    ("Graphs/02_breadth_first_search.c", "abc\n", "Invalid starting vertex."),
 ]
 
 

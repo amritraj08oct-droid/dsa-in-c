@@ -30,7 +30,7 @@ The inventory automatically refreshes when C files change on the main branch. It
 | ▸ [Stacks](Stack/) | LIFO, expression conversion, monotonic stacks and sliding windows |
 | ▸ [Queues](Queue/) | FIFO, circular queues, deque and priority queues |
 | ▸ [Trees](Trees/) | Inorder traversal |
-| ▸ [Graphs](Graphs/) | Adjacency matrix representation |
+| ▸ [Graphs](Graphs/) | Adjacency matrix representation and breadth-first search (BFS) |
 
 [Full source index with clickable filenames →](docs/INDEX.md)
 

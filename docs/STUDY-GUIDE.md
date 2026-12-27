@@ -17,7 +17,9 @@ Use these summaries alongside the linked C implementations. Space below means **
 | [Stock span](../Stack/13_stock_span.c) | Keep indices of previous greater prices | O(n) | O(n) |
 | [Sliding window average](../Stack/24_sliding_window_average.c) | Subtract outgoing element, add incoming element | O(n) | O(1) |
 | [Inorder traversal](../Trees/01_binary_tree_traversal.c) | Recursively visit left, root, right | O(n) | O(h), height h |
+| [Binary search tree](../Trees/02_binary_search_tree.c) | Insert smaller keys left and larger keys right; search by comparison | O(h), worst O(n) | Insert O(h), iterative search O(1) |
 | [Adjacency matrix](../Graphs/01_adjacency_matrix.c) | Represent each possible vertex pair with a matrix entry | O(V²) to print matrix | O(1) extra; representation O(V²) |
+| [Breadth-first search](../Graphs/02_breadth_first_search.c) | Visit reachable vertices level by level using a queue and visited flags | O(V²) with adjacency matrix | O(V) |
 
 ## Walkthroughs
 
@@ -32,5 +34,9 @@ Use these summaries alongside the linked C implementations. Space below means **
 **Linked list:** A node stores data and a pointer to the next node. Insert at the head by linking the new node to the old head, then updating the head pointer. Free a deleted node after updating links.
 
 **Monotonic stack:** For next greater element, `[4, 5, 2, 25]` yields `[5, 25, 25, -1]`. Each element is pushed and popped at most once.
+
+**Binary search tree:** Insert `50, 30, 70, 20, 40, 60, 80, 30`. The second 30 is ignored. Inorder traversal gives `20 30 40 50 60 70 80`. Searching for 40 follows 50 → 30 → 40; searching for 25 follows 50 → 30 → 20 → a missing right child. A balanced tree gives O(log n) search, but a skewed tree can require O(n). Free the nodes after use.
+
+**Breadth-first search (BFS):** Start at vertex 0 in the sample graph. The queue initially holds 0. After visiting 0, enqueue 1 and 2; then 1 adds 3 and 2 adds 4. The traversal is `0 1 2 3 4`. Mark neighbors as visited when enqueuing, not when removing them, to prevent repeated entries in cycles. Vertex 5 is isolated; starting at 5 visits only 5. An adjacency list can reduce whole-graph BFS time to O(V + E), where E is the number of edges.
 
 These are algorithm explanations, not a proof that every repository program handles arbitrary or malformed input. Use bounded sample inputs and review integer overflow and allocation failure where relevant.

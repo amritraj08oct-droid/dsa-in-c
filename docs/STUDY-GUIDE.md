@@ -12,6 +12,8 @@ Use these summaries alongside the linked C implementations. Space below means **
 | [Merge sort](../Sorting/04_merge_sort.c) | Split, independently sort, merge using a temporary buffer | O(n log n) | O(n) |
 | [Quick sort](../Sorting/05_quick_sort.c) | Partition around the last element and recurse | Average O(n log n), worst O(n²) | Average O(log n), worst O(n) |
 | [Factorial](../Recursion/01_factorial.c) | n × factorial(n−1), base case n ≤ 1 | O(n) | O(n) |
+| [Infix to postfix](../Stack/04_infix_to_postfix.c) | Output operands and use an operator stack to handle precedence and parentheses | O(n) | O(n) |
+| [Postfix evaluation](../Stack/05_postfix_evaluation.c) | Push digits and apply each binary operator to the top two values | O(n) | O(n) |
 | [Balanced parentheses](../Stack/08_balanced_parentheses.c) | Push openers, pop and compare closers | O(n) | O(n) |
 | [Next greater element](../Stack/12_next_greater_element.c) | Scan right-to-left using a monotonic stack | O(n) | O(n) |
 | [Stock span](../Stack/13_stock_span.c) | Keep indices of previous greater prices | O(n) | O(n) |
@@ -32,6 +34,10 @@ Use these summaries alongside the linked C implementations. Space below means **
 **Queue:** First in, first out (FIFO). Enqueue 10, enqueue 20, then dequeue: 10 is removed and 20 remains.
 
 **Linked list:** A node stores data and a pointer to the next node. Insert at the head by linking the new node to the old head, then updating the head pointer. Free a deleted node after updating links.
+
+**Infix to postfix:** Convert `5*(6+2)-8/4` to `562+*84/-`. Output each operand immediately; hold operators on the stack until their precedence or a closing parenthesis requires popping. The current example accepts single-character operands and no spaces. For a chain of exponentiation operators, mathematical right-associativity requires a separate rule; the current implementation pops equal precedence, so avoid chained `^` in this example.
+
+**Postfix evaluation:** For `562+*84/-`, first push 5, 6, and 2. The `+` combines 6 and 2 into 8; `*` combines 5 and 8 into 40. Push 8 and 4, then `/` produces 2; the final `-` gives `38`. Pop the right operand first and the left operand second, especially for subtraction and division. The current example uses single-digit operands and integer arithmetic; use valid expressions with no division by zero or overflow.
 
 **Monotonic stack:** For next greater element, `[4, 5, 2, 25]` yields `[5, 25, 25, -1]`. Each element is pushed and popped at most once.
 

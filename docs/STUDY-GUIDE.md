@@ -41,6 +41,8 @@ Use these summaries alongside the linked C implementations. Space below means **
 
 **Monotonic stack:** For next greater element, `[4, 5, 2, 25]` yields `[5, 25, 25, -1]`. Each element is pushed and popped at most once.
 
+**Stock span:** For prices `[100, 80, 60, 70, 60, 75, 85]`, the spans are `1 1 1 2 1 4 6`. Each span counts consecutive days ending today whose prices are no greater than today's price. At price 75, pop the indices for 60 and 70; the nearest remaining greater price is 80 at index 1, so the span is `5 - 1 = 4`. Equal prices are popped too: `[20, 20, 20]` gives `1 2 3`. If no greater price remains, the span is `i + 1`. The C example accepts 1 to 100 days; enter valid integers.
+
 **Binary search tree:** Insert `50, 30, 70, 20, 40, 60, 80, 30`. The second 30 is ignored. Inorder traversal gives `20 30 40 50 60 70 80`. Searching for 40 follows 50 → 30 → 40; searching for 25 follows 50 → 30 → 20 → a missing right child. A balanced tree gives O(log n) search, but a skewed tree can require O(n). Free the nodes after use.
 
 **Breadth-first search (BFS):** Start at vertex 0 in the sample graph. The queue initially holds 0. After visiting 0, enqueue 1 and 2; then 1 adds 3 and 2 adds 4. The traversal is `0 1 2 3 4`. Mark neighbors as visited when enqueuing, not when removing them, to prevent repeated entries in cycles. Vertex 5 is isolated; starting at 5 visits only 5. An adjacency list can reduce whole-graph BFS time to O(V + E), where E is the number of edges.

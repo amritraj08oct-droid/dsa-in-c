@@ -33,7 +33,8 @@ int main(void) {
     printf("%.2f ", (double)sum / k);
 
     for (int i = k; i < n; i++) {
-        sum += arr[i] - arr[i - k];
+        /* Widen before arithmetic to avoid overflow in the int difference. */
+        sum += (long long)arr[i] - arr[i - k];
         printf("%.2f ", (double)sum / k);
     }
 

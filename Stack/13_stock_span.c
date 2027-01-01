@@ -7,16 +7,18 @@ int main(void) {
     int n, top = -1, i;
 
     printf("Enter number of days: ");
-    scanf("%d", &n);
-
-    if (n <= 0 || n > MAX) {
+    if (scanf("%d", &n) != 1 || n <= 0 || n > MAX) {
         printf("Invalid number of days.\n");
         return 1;
     }
 
     printf("Enter stock prices: ");
-    for (i = 0; i < n; i++)
-        scanf("%d", &price[i]);
+    for (i = 0; i < n; i++) {
+        if (scanf("%d", &price[i]) != 1) {
+            printf("Invalid input.\n");
+            return 1;
+        }
+    }
 
     for (i = 0; i < n; i++) {
         while (top != -1 && price[stack[top]] <= price[i])

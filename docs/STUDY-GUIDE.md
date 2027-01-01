@@ -39,7 +39,9 @@ Use these summaries alongside the linked C implementations. Space below means **
 
 **Postfix evaluation:** For `562+*84/-`, first push 5, 6, and 2. The `+` combines 6 and 2 into 8; `*` combines 5 and 8 into 40. Push 8 and 4, then `/` produces 2; the final `-` gives `38`. Pop the right operand first and the left operand second, especially for subtraction and division. The current example uses single-digit operands and integer arithmetic; use valid expressions with no division by zero or overflow.
 
-**Monotonic stack:** For next greater element, `[4, 5, 2, 25]` yields `[5, 25, 25, -1]`. Each element is pushed and popped at most once.
+**Balanced parentheses:** Scan from left to right, ignoring non-bracket characters. In `{[()]}`, push `{`, `[`, and `(`, then match and pop each in reverse order. The stack is empty at the end, so the expression is balanced. In `([)]`, the `)` does not match the top of the stack (`[`), so the expression is rejected. A closing bracket with no opener, or an opener left on the stack at the end, is also invalid. The C example accepts up to 99 characters and rejects a long line rather than silently checking only its prefix.
+
+**Monotonic stack:** For next greater element, `[4, 5, 2, 25]` yields `[5, 25, 25, -1]`. Scan right to left and remove values that are smaller than or equal to the current value. The top is the nearest strictly greater value, or the result is `-1` if the stack is empty. For `[2, 2, 1, 3]`, the result is `[3, 3, 3, -1]`; an equal value is not greater. Each element is pushed and popped at most once. The example accepts 1 to 100 elements and requires valid in-range integers.
 
 **Stock span:** For prices `[100, 80, 60, 70, 60, 75, 85]`, the spans are `1 1 1 2 1 4 6`. Each span counts consecutive days ending today whose prices are no greater than today's price. At price 75, pop the indices for 60 and 70; the nearest remaining greater price is 80 at index 1, so the span is `5 - 1 = 4`. Equal prices are popped too: `[20, 20, 20]` gives `1 2 3`. If no greater price remains, the span is `i + 1`. The C example accepts 1 to 100 days; enter valid integers.
 

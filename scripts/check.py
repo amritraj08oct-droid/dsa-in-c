@@ -25,6 +25,14 @@ CASES = [
     ("Stack/08_balanced_parentheses.c", "()" * 49 + "a)\n", "Expression is too long (maximum 99 characters)."),
     ("Stack/12_next_greater_element.c", "4\n4 5 2 25\n", "Next greater elements: 5 25 25 -1"),
     ("Stack/13_stock_span.c", "7\n100 80 60 70 60 75 85\n", "Stock spans: 1 1 1 2 1 4 6"),
+    ("Stack/12_next_greater_element.c", "4\n2 2 1 3\n", "Next greater elements: 3 3 3 -1"),
+    ("Stack/12_next_greater_element.c", "abc\n", "Invalid number of elements.", 1),
+    ("Stack/12_next_greater_element.c", "3\n4 x 2\n", "Invalid input.", 1),
+    ("Stack/12_next_greater_element.c", "3\n4 5\n", "Invalid input.", 1),
+    ("Stack/13_stock_span.c", "3\n20 20 20\n", "Stock spans: 1 2 3"),
+    ("Stack/13_stock_span.c", "0\n", "Invalid number of days.", 1),
+    ("Stack/13_stock_span.c", "3\n20 x 30\n", "Invalid input.", 1),
+    ("Stack/13_stock_span.c", "3\n20 30\n", "Invalid input.", 1),
     ("Stack/24_sliding_window_average.c", "5\n1 2 3 4 5\n3\n", "Average of each window: 2.00 3.00 4.00"),
     ("Stack/24_sliding_window_average.c", "3\n-2147483648 2147483647 -2147483648\n1\n",
      "Average of each window: -2147483648.00 2147483647.00 -2147483648.00"),
@@ -70,7 +78,9 @@ def main():
                 compiled[rel] = out
         print(f"Compiled {len(compiled)}/{len(sources)} examples.")
         passed = 0
-        for path, stdin, expected in CASES:
+        # A fourth value specifies the expected exit code; otherwise expect success.
+        for path, stdin, expected, *exit_codes in CASES:
+            expected_exit = exit_codes[0] if exit_codes else 0
             if path not in compiled:
                 failures.append(f"Cannot test {path}: not compiled")
                 continue
@@ -80,7 +90,7 @@ def main():
             except subprocess.TimeoutExpired:
                 failures.append(f"Timed out: {path}")
                 continue
-            if result.returncode != 0 or normalized(expected) not in normalized(result.stdout):
+            if result.returncode != expected_exit or normalized(expected) not in normalized(result.stdout):
                 failures.append(f"Unexpected result for {path}: {result.stdout!r}, exit={result.returncode}")
             else:
                 passed += 1

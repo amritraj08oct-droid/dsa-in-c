@@ -7,16 +7,18 @@ int main(void) {
     int n, top = -1, i;
 
     printf("Enter number of elements: ");
-    scanf("%d", &n);
-
-    if (n <= 0 || n > MAX) {
+    if (scanf("%d", &n) != 1 || n <= 0 || n > MAX) {
         printf("Invalid number of elements.\n");
         return 1;
     }
 
     printf("Enter elements: ");
-    for (i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
+    for (i = 0; i < n; i++) {
+        if (scanf("%d", &arr[i]) != 1) {
+            printf("Invalid input.\n");
+            return 1;
+        }
+    }
 
     for (i = n - 1; i >= 0; i--) {
         while (top != -1 && stack[top] <= arr[i])

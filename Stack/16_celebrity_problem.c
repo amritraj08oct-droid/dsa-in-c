@@ -19,17 +19,20 @@ int main(void) {
     int isCelebrity = 1;
 
     printf("Enter number of people: ");
-    scanf("%d", &n);
-
-    if (n <= 0 || n > MAX) {
+    if (scanf("%d", &n) != 1 || n <= 0 || n > MAX) {
         printf("Invalid number of people.\n");
         return 1;
     }
 
     printf("Enter the relationship matrix (1 = knows, 0 = does not know):\n");
     for (i = 0; i < n; i++) {
-        for (j = 0; j < n; j++)
-            scanf("%d", &knows[i][j]);
+        for (j = 0; j < n; j++) {
+            if (scanf("%d", &knows[i][j]) != 1 ||
+                (knows[i][j] != 0 && knows[i][j] != 1)) {
+                printf("Invalid relationship. Enter only 0 or 1.\n");
+                return 1;
+            }
+        }
     }
 
     for (i = 0; i < n; i++)
